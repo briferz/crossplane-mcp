@@ -46,7 +46,7 @@ const (
 )
 
 // probeGoodImage is the image the recovery step rolls forward to. It is
-// preloaded into the kind node by the workflow (`kind load docker-image`), so
+// pre-pulled inside the kind node by the workflow (`crictl pull`), so
 // IfNotPresent resolves locally; the policy is not Never so that a developer
 // running this against their own cluster still works, at the cost of one pull.
 func probeGoodImage() string {

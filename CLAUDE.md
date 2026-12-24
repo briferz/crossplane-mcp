@@ -60,7 +60,7 @@ Setting either variable asserts a cluster exists: the tests then fail rather
 than skip, because a silent skip is how a tier stops running and nobody
 notices. See `test/e2e/README.md`.
 
-- **golangci-lint** must be run as **`go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`**.
+- **golangci-lint** must be run as **`go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0`**.
   A prebuilt golangci-lint binary built with an older Go *refuses* this module
   (go.mod targets go 1.27); building it from source with the local toolchain is
   required. CI does this; `make lint` assumes a v2 binary on PATH.
@@ -93,7 +93,7 @@ notices. See `test/e2e/README.md`.
    through `Client.Dyn`, which is where every cluster call goes today.
    `Client.Dyn` stays a write-capable `dynamic.Interface` because client-go
    offers no read-only variant and cross-package tests inject a fake.
-   **Re-verify the rule after a client-go bump:** it is a denylist of the eight
+   **Re-verify the rule after a client-go bump:** it is a denylist of the nine
    write methods, so a *renamed* interface stops matching silently and a *newly
    added* write method is not covered at all (RE2 has no lookahead, so an
    allowlist inversion is not expressible).
@@ -396,8 +396,9 @@ See README "Releasing".
   promise, the client receiving it is. `newServer` is extracted from `main`
   purely so a test can drive the real thing. Relevant now because go-sdk v1.7.0
   negotiates protocol `2026-07-28`, which **replaces the initialize handshake
-  with `server/discover`**; its seven `MCPGODEBUG` compatibility escape hatches
-  are all scheduled for removal in **v1.9.0**, so that is the bump to watch.
+  with `server/discover`**; the seven
+  `MCPGODEBUG` escape hatches v1.7.0 shipped were removed in v1.9.0 (this repo
+  set none), and the flags v1.9.0 added are scheduled for removal in **v1.11.0**.
 - The native-readiness tier settled the open question behind
   `deploymentReadiness`: `ProgressDeadlineExceeded` is **transient**, not
   terminal. Against a live controller a wedged rollout goes

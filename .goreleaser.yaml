@@ -61,12 +61,14 @@ homebrew_casks:
       name: goreleaserbot
       email: bot@goreleaser.com
     # The released binaries are unsigned; strip the macOS quarantine flag on
-    # install so the cask runs without a Gatekeeper prompt.
+    # install so the cask runs without a Gatekeeper prompt. `install_steps`
+    # renders Homebrew's declarative `postflight_steps`; the older `install` key
+    # renders `postflight`, which Homebrew warns about on every install.
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/crossplane-mcp"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/crossplane-mcp"]
           end
 
 release:

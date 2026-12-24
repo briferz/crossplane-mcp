@@ -91,8 +91,8 @@ means no Deployment controller, and no kubelet means no pod ever fails to start.
 The rollout probe is offline by construction on the failing half:
 `imagePullPolicy: Never` plus an image that cannot exist locally fails instantly
 with `ErrImageNeverPull` and touches no registry, so there is no pull backoff to
-race. The recovery half needs one real image; CI preloads it with `kind load
-docker-image`, and `PROBE_IMAGE` overrides it elsewhere.
+race. The recovery half needs one real image; CI pre-pulls it inside the
+node with `crictl pull`, and `PROBE_IMAGE` overrides it elsewhere.
 
 ## Fixtures
 
@@ -103,8 +103,8 @@ splitting the directories is what keeps it invisible until then.
 ## Version pinning
 
 `ENVTEST_K8S_VERSION` in the Makefile tracks the repo's `client-go` minor
-(currently `1.37.0` against `client-go v0.37.1` — the minor is what must
-match, and setup-envtest publishes no 1.37.1 binaries yet). Bump both together: testing
+(currently `1.38.0` against `client-go v0.38.0` — the minor is what must
+match). Bump both together: testing
 against a materially different apiserver than the one the client targets is how
 this tier would quietly stop meaning anything.
 
