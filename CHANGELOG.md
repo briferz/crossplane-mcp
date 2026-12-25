@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.7](https://github.com/briferz/crossplane-mcp/compare/v0.8.6...v0.8.7) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update dependencies and stop the Homebrew postflight deprecation warning ([#107](https://github.com/briferz/crossplane-mcp/issues/107)) ([974f68c](https://github.com/briferz/crossplane-mcp/commit/974f68cbf69e9e61f36a888db80b8eb74cef5b88))
+
 ## [0.8.6](https://github.com/briferz/crossplane-mcp/compare/v0.8.5...v0.8.6) (2026-10-26)
 
 
