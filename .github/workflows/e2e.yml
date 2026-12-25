@@ -260,15 +260,18 @@ jobs:
       # locally. Without this the fixed rollout races its own 15s progress
       # deadline against a registry pull, and a timing flake would be
       # indistinguishable from the real finding the probe exists to report.
+      #
+      # Pulled inside the node, not `kind load docker-image`: that imports with
+      # --all-platforms, but docker pulled only the runner's platform, so it
+      # failed on the missing linux/arm layer ("content digest ... not found").
       - name: preload the probe image
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do
-            if docker pull registry.k8s.io/pause:3.10; then break; fi
+            if docker exec xpmcp-native-control-plane crictl pull registry.k8s.io/pause:3.10; then break; fi
             echo "pull failed (attempt $attempt)"; [ "$attempt" = 3 ] && exit 1
             sleep 10
           done
-          kind load docker-image registry.k8s.io/pause:3.10 --name xpmcp-native
 
       - name: probe native readiness against real controllers
         env:

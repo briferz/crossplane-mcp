@@ -16,11 +16,10 @@ import (
 //
 // That gap is not theoretical. go-sdk v1.7.0 negotiates protocol 2026-07-28,
 // which REPLACES the initialize/initialized handshake with a server/discover
-// RPC — exactly the exchange Instructions used to arrive on. The SDK ships
-// seven MCPGODEBUG escape hatches restoring older behaviour, all scheduled for
-// removal in v1.9.0. So the compatibility shims that make this work today are
-// explicitly temporary, and without this test the next bump could drop either
-// promise with every check still green.
+// RPC — exactly the exchange Instructions used to arrive on. v1.7.0
+// also added seven MCPGODEBUG escape hatches restoring older behaviour, and
+// v1.9.0 removed them. Such shims are temporary by policy, so without this test
+// a bump could drop either promise with every check still green.
 //
 // A nil *k8s.Client is deliberate and safe: Register only closes over it inside
 // handler factories and never dereferences it, and this test performs the

@@ -40,12 +40,13 @@ linters:
         # and TestHandlersIssueOnlyReadVerbs is the backstop for anything routed
         # through Client.Dyn -- the only cluster handle that exists today.
         #
-        # Re-verify after a client-go bump. This is a DENYLIST of the eight write
+        # Re-verify after a client-go bump. This is a DENYLIST of the nine write
         # methods, so it fails open twice: a renamed or relocated interface stops
         # matching silently, and a newly added write method is not covered at
-        # all. An allowlist inversion (anything but Get/List/Watch) is not
+        # all (client-go v0.38 added DeleteWithResult, which had to be added
+        # here). An allowlist inversion (anything but Get/List/Watch) is not
         # expressible -- forbidigo uses RE2, which has no lookahead.
-        - pattern: '^dynamic\.(Namespaceable)?ResourceInterface\.(Create|Update|UpdateStatus|Delete|DeleteCollection|Patch|Apply|ApplyStatus)$'
+        - pattern: '^dynamic\.(Namespaceable)?ResourceInterface\.(Create|Update|UpdateStatus|Delete|DeleteWithResult|DeleteCollection|Patch|Apply|ApplyStatus)$'
           pkg: '^k8s\.io/client-go/dynamic$'
           msg: "crossplane-mcp is read-only: only get/list/watch may ever be issued against the cluster (CLAUDE.md hard rule 1)."
   exclusions:

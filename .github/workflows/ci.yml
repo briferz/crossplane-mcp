@@ -72,7 +72,7 @@ jobs:
       # than using a prebuilt binary: golangci-lint refuses to run when the Go
       # version it was built with is older than go.mod's (here go 1.27).
       - name: golangci-lint
-        run: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
+        run: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run ./...
 
       # Guards one specific mistake that is invisible in review and, because the
       # affected jobs only run on failure, invisible in CI too: a `gh` call in a
@@ -115,7 +115,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: bin/envtest
-          key: envtest-${{ runner.os }}-1.37.0
+          key: envtest-${{ runner.os }}-1.38.0
       - name: integration tests (envtest)
         run: make e2e-envtest
 
